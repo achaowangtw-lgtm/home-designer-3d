@@ -1,0 +1,6 @@
+backend/
+*.db
+start-dev.bat
+render.yaml
+DEPLOY.md
+.env.example
