@@ -55,6 +55,8 @@ const Room3DViewer = dynamic(() => import('@/components/Room3DViewer'), {
   ),
 });
 
+const SHOW_DESIGNER_MATCH = false;
+
 export default function HomeDesignerPage() {
   const {
     projectTitle,
@@ -440,14 +442,16 @@ export default function HomeDesignerPage() {
             <span>版本比對 ({savedVersions.length})</span>
           </button>
 
-          <button
-            onClick={() => setIsDesignerModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition"
-            title="依據目前風格與坪數媒合室內設計師或統包工班詢價"
-          >
-            <Briefcase className="w-3.5 h-3.5" />
-            <span>設計師媒合</span>
-          </button>
+          {SHOW_DESIGNER_MATCH && (
+            <button
+              onClick={() => setIsDesignerModalOpen(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition"
+              title="依據目前風格與坪數媒合室內設計師或統包工班詢價"
+            >
+              <Briefcase className="w-3.5 h-3.5" />
+              <span>設計師媒合</span>
+            </button>
+          )}
 
           <button
             onClick={() => setIsAuthModalOpen(true)}
@@ -969,10 +973,12 @@ export default function HomeDesignerPage() {
         isOpen={isGlbModalOpen}
         onClose={() => setIsGlbModalOpen(false)}
       />
-      <DesignerMatchModal
-        isOpen={isDesignerModalOpen}
-        onClose={() => setIsDesignerModalOpen(false)}
-      />
+      {SHOW_DESIGNER_MATCH && (
+        <DesignerMatchModal
+          isOpen={isDesignerModalOpen}
+          onClose={() => setIsDesignerModalOpen(false)}
+        />
+      )}
     </div>
   );
 }
