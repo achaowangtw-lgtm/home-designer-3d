@@ -430,6 +430,16 @@ export const FURNITURE_CATALOG: FurnitureCatalogItem[] = [
     priceTiers: { budget: 22000, standard: 34000, premium: 55000 },
   },
   {
+    id: 'cat_massage_chair',
+    category: 'living_room',
+    categoryLabel: '客廳',
+    name: '全身零重力按摩椅',
+    shapeType: 'massage_chair',
+    defaultDimensionsCm: { width: 82, depth: 145, height: 118 },
+    defaultColorHex: '#9A7B65',
+    priceTiers: { budget: 39800, standard: 78000, premium: 158000 },
+  },
+  {
     id: 'cat_plant_large',
     category: 'living_room',
     categoryLabel: '客廳',
@@ -467,6 +477,7 @@ export const DESIGN_STYLE_PRESETS: DesignStylePreset[] = [
       tv: '#1E293B',
       washer: '#F8FAFC',
       ac: '#F8FAFC',
+      massage_chair: '#8D8379',
       plant: '#588157',
     },
     scene3D: {
@@ -506,6 +517,7 @@ export const DESIGN_STYLE_PRESETS: DesignStylePreset[] = [
       tv: '#0F172A',
       washer: '#FFFFFF',
       ac: '#FFFFFF',
+      massage_chair: '#E2E8F0',
       plant: '#4B8B6B',
     },
     scene3D: {
@@ -545,6 +557,7 @@ export const DESIGN_STYLE_PRESETS: DesignStylePreset[] = [
       tv: '#1E293B',
       washer: '#F1F5F9',
       ac: '#F5F2EB',
+      massage_chair: '#6B5644',
       plant: '#6B8E5B',
     },
     scene3D: {
@@ -584,6 +597,7 @@ export const DESIGN_STYLE_PRESETS: DesignStylePreset[] = [
       tv: '#334155',
       washer: '#FAF8F5',
       ac: '#FAF7F2',
+      massage_chair: '#D8C8B8',
       plant: '#6E8F6E',
     },
     scene3D: {
@@ -623,6 +637,7 @@ export const DESIGN_STYLE_PRESETS: DesignStylePreset[] = [
       tv: '#0F172A',
       washer: '#CBD5E1',
       ac: '#EAE6DF',
+      massage_chair: '#7A5442',
       plant: '#3A6B4C',
     },
     scene3D: {
@@ -662,6 +677,7 @@ export const DESIGN_STYLE_PRESETS: DesignStylePreset[] = [
       tv: '#1E293B',
       washer: '#E2E8F0',
       ac: '#F1F5F9',
+      massage_chair: '#3F5E4E',
       plant: '#3D7A4A',
     },
     scene3D: {

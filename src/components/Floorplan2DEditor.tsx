@@ -648,6 +648,18 @@ export default function Floorplan2DEditor() {
                         <line x1={width * 0.25} y1={depth / 2 + 4} x2={width * 0.25} y2={depth / 2 + 12} />
                       </g>
                     )}
+                    {furn.shapeType === 'massage_chair' && (
+                      <g fill="rgba(15,23,42,0.16)" stroke="rgba(15,23,42,0.35)" strokeWidth={1.5}>
+                        {/* Headrest & backrest */}
+                        <rect x={-width * 0.32} y={-depth / 2 + 6} width={width * 0.64} height={depth * 0.2} rx={6} />
+                        {/* Left & right sculpted armrests */}
+                        <rect x={-width / 2 + 3} y={-depth * 0.3} width={width * 0.16} height={depth * 0.52} rx={4} />
+                        <rect x={width / 2 - width * 0.16 - 3} y={-depth * 0.3} width={width * 0.16} height={depth * 0.52} rx={4} />
+                        {/* Twin leg/footrest wells */}
+                        <rect x={-width * 0.34} y={depth * 0.22} width={width * 0.28} height={depth * 0.22} rx={5} />
+                        <rect x={width * 0.06} y={depth * 0.22} width={width * 0.28} height={depth * 0.22} rx={5} />
+                      </g>
+                    )}
                     <text
                       x={0}
                       y={4}

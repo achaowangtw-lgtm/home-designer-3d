@@ -979,6 +979,63 @@ function ParametricFurnitureMesh({
         );
       })()}
 
+      {item.shapeType === 'massage_chair' && (
+        <group>
+          {/* Base chassis */}
+          <mesh position={[0, h * 0.1, -d * 0.04]} castShadow receiveShadow>
+            <boxGeometry args={[w * 0.86, h * 0.2, d * 0.72]} />
+            <meshStandardMaterial color="#1e293b" roughness={0.4} metalness={0.25} />
+          </mesh>
+          {/* Cushioned seat */}
+          <mesh position={[0, h * 0.27, 0.02 * d]} castShadow receiveShadow>
+            <boxGeometry args={[w * 0.66, h * 0.16, d * 0.44]} />
+            <meshStandardMaterial color={item.colorHex} roughness={0.55} metalness={0.05} />
+          </mesh>
+          {/* Reclined backrest */}
+          <mesh position={[0, h * 0.62, -d * 0.28]} rotation={[-0.24, 0, 0]} castShadow receiveShadow>
+            <boxGeometry args={[w * 0.68, h * 0.66, d * 0.18]} />
+            <meshStandardMaterial color={item.colorHex} roughness={0.55} metalness={0.05} />
+          </mesh>
+          {/* Headrest pillow */}
+          <mesh position={[0, h * 0.86, -d * 0.27]} rotation={[-0.24, 0, 0]} castShadow>
+            <boxGeometry args={[w * 0.44, h * 0.15, d * 0.1]} />
+            <meshStandardMaterial color={item.colorHex} roughness={0.65} />
+          </mesh>
+          {/* Left & right wrap-around side shell & armrests */}
+          <mesh position={[-w * 0.41, h * 0.42, -d * 0.06]} castShadow receiveShadow>
+            <boxGeometry args={[w * 0.16, h * 0.5, d * 0.68]} />
+            <meshStandardMaterial color={item.colorHex} roughness={0.42} metalness={0.12} />
+          </mesh>
+          <mesh position={[w * 0.41, h * 0.42, -d * 0.06]} castShadow receiveShadow>
+            <boxGeometry args={[w * 0.16, h * 0.5, d * 0.68]} />
+            <meshStandardMaterial color={item.colorHex} roughness={0.42} metalness={0.12} />
+          </mesh>
+          {/* Shoulder airbag bolsters */}
+          <mesh position={[-w * 0.34, h * 0.72, -d * 0.22]} rotation={[-0.2, 0, 0.12]} castShadow>
+            <boxGeometry args={[w * 0.12, h * 0.24, d * 0.16]} />
+            <meshStandardMaterial color="#334155" roughness={0.5} />
+          </mesh>
+          <mesh position={[w * 0.34, h * 0.72, -d * 0.22]} rotation={[-0.2, 0, -0.12]} castShadow>
+            <boxGeometry args={[w * 0.12, h * 0.24, d * 0.16]} />
+            <meshStandardMaterial color="#334155" roughness={0.5} />
+          </mesh>
+          {/* Angled calf/legrest & twin foot massage wells */}
+          <mesh position={[-w * 0.17, h * 0.19, d * 0.34]} rotation={[0.38, 0, 0]} castShadow receiveShadow>
+            <boxGeometry args={[w * 0.28, h * 0.34, d * 0.22]} />
+            <meshStandardMaterial color={item.colorHex} roughness={0.52} />
+          </mesh>
+          <mesh position={[w * 0.17, h * 0.19, d * 0.34]} rotation={[0.38, 0, 0]} castShadow receiveShadow>
+            <boxGeometry args={[w * 0.28, h * 0.34, d * 0.22]} />
+            <meshStandardMaterial color={item.colorHex} roughness={0.52} />
+          </mesh>
+          {/* Right armrest quick-control LED panel */}
+          <mesh position={[w * 0.41, h * 0.68, d * 0.12]}>
+            <boxGeometry args={[w * 0.09, 0.02, d * 0.12]} />
+            <meshStandardMaterial color="#38bdf8" emissive="#0284c7" emissiveIntensity={0.9} />
+          </mesh>
+        </group>
+      )}
+
       {item.shapeType === 'custom_glb' && (
         item.modelUrl ? (
           <GlbErrorBoundary

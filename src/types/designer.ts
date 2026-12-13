@@ -34,6 +34,7 @@ export interface DesignStylePreset {
     tv: string;
     washer: string;
     ac: string;
+    massage_chair: string;
     plant: string;
   };
   scene3D: {
@@ -103,6 +104,7 @@ export interface FurnitureCatalogItem {
   | 'tv'
   | 'washer'
   | 'ac'
+  | 'massage_chair'
   | 'custom_glb';
   defaultDimensionsCm: {
     width: number;
