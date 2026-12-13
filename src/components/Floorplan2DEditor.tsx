@@ -660,6 +660,16 @@ export default function Floorplan2DEditor() {
                         <rect x={width * 0.06} y={depth * 0.22} width={width * 0.28} height={depth * 0.22} rx={5} />
                       </g>
                     )}
+                    {furn.shapeType === 'curtain' && (
+                      <g fill="none" stroke="rgba(30,41,59,0.55)" strokeWidth={1.8}>
+                        {/* Curtain rod */}
+                        <line x1={-width / 2 + 2} y1={-depth * 0.25} x2={width / 2 - 2} y2={-depth * 0.25} strokeWidth={1.4} />
+                        {/* Architectural wavy pleated fabric */}
+                        <path
+                          d={`M ${-width / 2 + 4} ${depth * 0.15} Q ${-width * 0.38} ${-depth * 0.35} ${-width * 0.26} ${depth * 0.15} T ${-width * 0.02} ${depth * 0.15} T ${width * 0.22} ${depth * 0.15} T ${width / 2 - 4} ${depth * 0.15}`}
+                        />
+                      </g>
+                    )}
                     <text
                       x={0}
                       y={4}

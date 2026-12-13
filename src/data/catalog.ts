@@ -440,6 +440,16 @@ export const FURNITURE_CATALOG: FurnitureCatalogItem[] = [
     priceTiers: { budget: 39800, standard: 78000, premium: 158000 },
   },
   {
+    id: 'cat_curtain',
+    category: 'living_room',
+    categoryLabel: '客廳',
+    name: '落地雙層遮光窗簾（含紗簾）',
+    shapeType: 'curtain',
+    defaultDimensionsCm: { width: 200, depth: 18, height: 245 },
+    defaultColorHex: '#E6DFD5',
+    priceTiers: { budget: 4800, standard: 9500, premium: 18500 },
+  },
+  {
     id: 'cat_plant_large',
     category: 'living_room',
     categoryLabel: '客廳',
@@ -478,6 +488,7 @@ export const DESIGN_STYLE_PRESETS: DesignStylePreset[] = [
       washer: '#F8FAFC',
       ac: '#F8FAFC',
       massage_chair: '#8D8379',
+      curtain: '#EAE6DE',
       plant: '#588157',
     },
     scene3D: {
@@ -518,6 +529,7 @@ export const DESIGN_STYLE_PRESETS: DesignStylePreset[] = [
       washer: '#FFFFFF',
       ac: '#FFFFFF',
       massage_chair: '#E2E8F0',
+      curtain: '#E0F2FE',
       plant: '#4B8B6B',
     },
     scene3D: {
@@ -558,6 +570,7 @@ export const DESIGN_STYLE_PRESETS: DesignStylePreset[] = [
       washer: '#F1F5F9',
       ac: '#F5F2EB',
       massage_chair: '#6B5644',
+      curtain: '#D8CEBC',
       plant: '#6B8E5B',
     },
     scene3D: {
@@ -598,6 +611,7 @@ export const DESIGN_STYLE_PRESETS: DesignStylePreset[] = [
       washer: '#FAF8F5',
       ac: '#FAF7F2',
       massage_chair: '#D8C8B8',
+      curtain: '#F3EDE4',
       plant: '#6E8F6E',
     },
     scene3D: {
@@ -638,6 +652,7 @@ export const DESIGN_STYLE_PRESETS: DesignStylePreset[] = [
       washer: '#CBD5E1',
       ac: '#EAE6DF',
       massage_chair: '#7A5442',
+      curtain: '#A68C76',
       plant: '#3A6B4C',
     },
     scene3D: {
@@ -678,6 +693,7 @@ export const DESIGN_STYLE_PRESETS: DesignStylePreset[] = [
       washer: '#E2E8F0',
       ac: '#F1F5F9',
       massage_chair: '#3F5E4E',
+      curtain: '#C8C3B8',
       plant: '#3D7A4A',
     },
     scene3D: {

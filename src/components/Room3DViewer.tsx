@@ -1036,6 +1036,57 @@ function ParametricFurnitureMesh({
         </group>
       )}
 
+      {item.shapeType === 'curtain' && (() => {
+        const pleatCountPerSide = 5;
+        const sideWidth = w * 0.28;
+        const pleatWidth = sideWidth / pleatCountPerSide;
+        return (
+          <group>
+            {/* Top metallic curtain rod */}
+            <mesh position={[0, h - 0.04, -d * 0.12]} rotation={[0, 0, Math.PI / 2]} castShadow>
+              <cylinderGeometry args={[0.016, 0.016, w + 0.12, 12]} />
+              <meshStandardMaterial color="#475569" roughness={0.3} metalness={0.7} />
+            </mesh>
+            {/* Rod decorative finials */}
+            <mesh position={[-w / 2 - 0.07, h - 0.04, -d * 0.12]}>
+              <sphereGeometry args={[0.028, 12, 12]} />
+              <meshStandardMaterial color="#334155" roughness={0.28} metalness={0.75} />
+            </mesh>
+            <mesh position={[w / 2 + 0.07, h - 0.04, -d * 0.12]}>
+              <sphereGeometry args={[0.028, 12, 12]} />
+              <meshStandardMaterial color="#334155" roughness={0.28} metalness={0.75} />
+            </mesh>
+            {/* Inner translucent sheer white curtain */}
+            <mesh position={[0, (h - 0.06) / 2, -d * 0.24]}>
+              <boxGeometry args={[w * 0.94, h - 0.08, 0.018]} />
+              <meshStandardMaterial color="#ffffff" roughness={0.9} transparent opacity={0.45} />
+            </mesh>
+            {/* Left pleated blackout drape */}
+            {Array.from({ length: pleatCountPerSide }).map((_, idx) => {
+              const x = -w / 2 + pleatWidth * (idx + 0.5);
+              const zOffset = (idx % 2 === 0 ? 0.022 : -0.022) + d * 0.12;
+              return (
+                <mesh key={`curtain-l-${idx}`} position={[x, (h - 0.05) / 2, zOffset]} castShadow receiveShadow>
+                  <boxGeometry args={[pleatWidth * 1.15, h - 0.05, Math.max(0.05, d * 0.36)]} />
+                  <meshStandardMaterial color={item.colorHex} roughness={0.86} />
+                </mesh>
+              );
+            })}
+            {/* Right pleated blackout drape */}
+            {Array.from({ length: pleatCountPerSide }).map((_, idx) => {
+              const x = w / 2 - sideWidth + pleatWidth * (idx + 0.5);
+              const zOffset = (idx % 2 === 0 ? 0.022 : -0.022) + d * 0.12;
+              return (
+                <mesh key={`curtain-r-${idx}`} position={[x, (h - 0.05) / 2, zOffset]} castShadow receiveShadow>
+                  <boxGeometry args={[pleatWidth * 1.15, h - 0.05, Math.max(0.05, d * 0.36)]} />
+                  <meshStandardMaterial color={item.colorHex} roughness={0.86} />
+                </mesh>
+              );
+            })}
+          </group>
+        );
+      })()}
+
       {item.shapeType === 'custom_glb' && (
         item.modelUrl ? (
           <GlbErrorBoundary
