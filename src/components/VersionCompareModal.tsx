@@ -11,6 +11,7 @@ import { calculateProjectBudget } from '@/utils/calculator';
 import { DesignVersionSnapshot } from '@/types/designer';
 import {
   BookmarkPlus,
+  Save,
   GitCompare,
   FolderOpen,
   Trash2,
@@ -33,6 +34,7 @@ export default function VersionCompareModal({
     savedVersions,
     activeVersionId,
     saveVersionSnapshot,
+    updateActiveVersionSnapshot,
     loadVersionSnapshot,
     deleteVersionSnapshot,
     importVersionsFromJson,
@@ -44,6 +46,16 @@ export default function VersionCompareModal({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   if (!isOpen) return null;
+
+  const activeVersion = savedVersions.find((v) => v.id === activeVersionId) || null;
+
+  const handleOverwriteCurrent = () => {
+    const snap = updateActiveVersionSnapshot(newVersionName.trim() || undefined);
+    if (!snap) return;
+    setNewVersionName('');
+    setSaveFeedback(`已覆蓋更新「${snap.versionName}」！`);
+    setTimeout(() => setSaveFeedback(null), 2500);
+  };
 
   const handleSaveCurrent = (e: React.FormEvent) => {
     e.preventDefault();
@@ -187,12 +199,23 @@ export default function VersionCompareModal({
                 {saveFeedback}
               </span>
             )}
+            {activeVersion && (
+              <button
+                type="button"
+                onClick={handleOverwriteCurrent}
+                className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition"
+                title={`直接覆蓋儲存回原方案「${activeVersion.versionName}」`}
+              >
+                <Save className="w-3.5 h-3.5" />
+                <span>覆蓋原方案</span>
+              </button>
+            )}
             <button
               type="submit"
               className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition"
             >
               <BookmarkPlus className="w-3.5 h-3.5" />
-              <span>立即存檔快照</span>
+              <span>{activeVersion ? '另存新版本' : '立即存檔快照'}</span>
             </button>
           </div>
         </form>

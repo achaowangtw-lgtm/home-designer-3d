@@ -30,6 +30,7 @@ import {
   LayoutTemplate,
   Plus,
   BookmarkPlus,
+  Save,
   GitCompare,
   FolderOpen,
   FilePlus2,
@@ -71,6 +72,7 @@ export default function HomeDesignerPage() {
     walls,
     furnitures,
     savedVersions,
+    activeVersionId,
     authUser,
     customGlbModels,
     historyPast,
@@ -87,6 +89,7 @@ export default function HomeDesignerPage() {
     loadSavedVersionsFromStorage,
     initAuthAndCloudSync,
     saveVersionSnapshot,
+    updateActiveVersionSnapshot,
     loadVersionSnapshot,
     importVersionsFromJson,
     resetToBlankProject,
@@ -191,6 +194,15 @@ export default function HomeDesignerPage() {
     setUploadedFloorplanFile(null);
     setAiStatusMessage(null);
     setDismissBlankGuide(false);
+  };
+
+  const activeVersion = savedVersions.find((v) => v.id === activeVersionId) || null;
+
+  const handleOverwriteActiveVersion = () => {
+    const snap = updateActiveVersionSnapshot();
+    if (!snap) return;
+    setQuickSaveToast(`已更新原方案：${snap.versionName}`);
+    setTimeout(() => setQuickSaveToast(null), 2500);
   };
 
   const handleQuickSaveVersion = () => {
@@ -424,13 +436,24 @@ export default function HomeDesignerPage() {
             <span>空白方案</span>
           </button>
 
+          {activeVersion && (
+            <button
+              onClick={handleOverwriteActiveVersion}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition"
+              title={`將目前編輯直接覆蓋儲存回「${activeVersion.versionName}」`}
+            >
+              <Save className="w-3.5 h-3.5" />
+              <span>儲存原方案</span>
+            </button>
+          )}
+
           <button
             onClick={handleQuickSaveVersion}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition"
-            title="將目前格局、材質與家具配置快速存成一個新版本"
+            title="將目前格局、材質與家具配置另存成一個新版本"
           >
             <BookmarkPlus className="w-3.5 h-3.5" />
-            <span>快速存檔</span>
+            <span>{activeVersion ? '另存新版本' : '快速存檔'}</span>
           </button>
 
           <button

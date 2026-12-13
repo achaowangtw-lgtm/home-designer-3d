@@ -129,6 +129,7 @@ interface DesignerState {
   setProjectTitle: (title: string) => void;
   loadSavedVersionsFromStorage: () => void;
   saveVersionSnapshot: (versionName: string) => DesignVersionSnapshot;
+  updateActiveVersionSnapshot: (overrideName?: string) => DesignVersionSnapshot | null;
   loadVersionSnapshot: (versionId: string) => void;
   deleteVersionSnapshot: (versionId: string) => void;
   importVersionsFromJson: (snapshots: DesignVersionSnapshot[]) => void;
@@ -694,6 +695,78 @@ export const useDesignerStore = create<DesignerState>((set, get) => ({
 
     set({ savedVersions: nextList, activeVersionId: snapshot.id });
     return snapshot;
+  },
+
+  updateActiveVersionSnapshot: (overrideName) => {
+    const state = get();
+    if (!state.activeVersionId) return null;
+    const existing = state.savedVersions.find((v) => v.id === state.activeVersionId);
+    if (!existing) return null;
+
+    const budget = calculateProjectBudget({
+      corners: state.corners,
+      walls: state.walls,
+      rooms: state.rooms,
+      furnitures: state.furnitures,
+      ceilingHeightCm: state.ceilingHeightCm,
+      pricingTier: state.pricingTier,
+      includeProtectionAndCleanup: state.includeProtectionAndCleanup,
+      includeBasicElectrical: state.includeBasicElectrical,
+      customUnitPrices: state.customUnitPrices,
+    });
+
+    const updatedSnapshot: DesignVersionSnapshot = {
+      id: existing.id,
+      versionName: overrideName?.trim() || existing.versionName,
+      savedAt: new Date().toLocaleString('zh-TW', { hour12: false }),
+      projectTitle: state.projectTitle,
+      designStyle: state.designStyle,
+      ceilingHeightCm: state.ceilingHeightCm,
+      pricingTier: state.pricingTier,
+      includeProtectionAndCleanup: state.includeProtectionAndCleanup,
+      includeBasicElectrical: state.includeBasicElectrical,
+      customUnitPrices: { ...state.customUnitPrices },
+      corners: JSON.parse(JSON.stringify(state.corners)),
+      walls: JSON.parse(JSON.stringify(state.walls)),
+      rooms: JSON.parse(JSON.stringify(state.rooms)),
+      furnitures: JSON.parse(JSON.stringify(state.furnitures)),
+      summary: {
+        totalFloorPing: budget.totalFloorPing,
+        totalWallPaintPing: budget.totalWallPaintPing,
+        hardDecorationTotal: budget.hardDecorationTotal,
+        softFurnitureTotal: budget.softFurnitureTotal,
+        grandTotal: budget.grandTotal,
+        furnitureCount: state.furnitures.length,
+      },
+    };
+
+    const nextList = state.savedVersions.map((v) =>
+      v.id === existing.id ? updatedSnapshot : v
+    );
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextList));
+    }
+
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (state.authToken) {
+      headers.Authorization = `Bearer ${state.authToken}`;
+    }
+    fetch(`${API_BASE}/api/v1/projects`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        id: updatedSnapshot.id,
+        title: updatedSnapshot.projectTitle,
+        version_name: updatedSnapshot.versionName,
+        design_style: updatedSnapshot.designStyle || 'default',
+        ceiling_height_cm: updatedSnapshot.ceilingHeightCm,
+        pricing_tier: updatedSnapshot.pricingTier,
+        scene_data: updatedSnapshot,
+      }),
+    }).catch(() => {});
+
+    set({ savedVersions: nextList, activeVersionId: updatedSnapshot.id });
+    return updatedSnapshot;
   },
 
   loadVersionSnapshot: (versionId) => {
